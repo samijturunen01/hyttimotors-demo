@@ -5,60 +5,122 @@ continue from this file alone._
 
 | | |
 |---|---|
-| Target company | Hyttimotors |
-| Original website | _(URL or "none")_ |
-| Package | apollo |
+| Target company | Hyttimotors Ky (Y-tunnus 0910927-2), Joensuu – outboard and snowmobile workshop |
+| Original website | https://www.hyttimotors.com/index.php |
+| Package | Apollo (multi-page) – brief: `C:\VERKKOSIVUT\Apollo prompt.txt` + `C:\VERKKOSIVUT\Prompt.md` |
 | Languages | fi |
-| Mode | demo |
-| Repository | `hyttimotors-demo` (not created yet) |
-| Live demo | _(not deployed)_ |
-| Starter | Hades Design Technical Starter v1.0.1, initialised 2026-12-01 |
+| Mode | demo (noindex, mock form, "Konseptidemo" in the footer only) |
+| Repository | https://github.com/samijturunen01/hyttimotors-demo |
+| Live demo | https://samijturunen01.github.io/hyttimotors-demo/ |
+| Starter | Hades Design Technical Starter v1.0.1 (`package.json → hadesStarter`), initialised 2026-12-01 |
 
 ## Project-specific requirements and user instructions
 
--
+- Build the Apollo package for www.hyttimotors.com (Apollo prompt). Ignore the example URL in the
+  Master Prompt.
+- Resume with `C:\VERKKOSIVUT\Resume.md`; never re-initialise from the starter; never modify
+  `C:\VERKKOSIVUT\Starter` from this project.
+- No other project-specific instructions have been given.
 
 ## Conversion strategy
 
-_(summary – details in docs/CONVERSION_STRATEGY.md)_
+Primary goal: a qualified service request – a call or the "huoltopyyntö" form with the machine's make,
+model and year. Secondary: parts and item-for-sale inquiries (pre-filled form), ECU programming by post,
+directions. Details: docs/CONVERSION_STRATEGY.md, docs/CONVERSION_MEASUREMENT.md; customer-facing
+audit (Finnish): docs/REDESIGN_IMPROVEMENTS.md.
 
-## Creative direction
+## Creative direction – "Sytytys" (ignition)
 
--
+- Built around the authentic logo: red bow-tie ribbon (#BF1400 "ignition"), white extended lettering,
+  a spark plug with a spark. Dark "oil" (#111214) sections alternate with warm "paper" (#F2F0EB);
+  accents "spark" #FF6A4D and "ember" #FFD08A on dark (tokens in `src/styles/index.css`).
+- Type: Archivo variable (extended widths for display, `font-stretch`) + IBM Plex Mono for part
+  numbers, prices and labels. Diagonal photo cuts (`cut-left/right`), "wing-mark" bullet from the logo,
+  ruler-tick divider above the footer.
+- Signature intro (homepage, every fresh load/refresh, CSS-only, never after in-app navigation, off
+  with reduced motion): the spark plug fires, the ribbon spreads, the wordmark ignites (~2 s). H1 and
+  CTAs are visible from the first paint. The small header logo stays hidden while the big hero logo is
+  on screen.
+- Motion: calm GSAP scroll reveals for below-the-fold content only (`src/hooks/useReveal.ts`).
+
+## Site structure
+
+`/` · `/palvelut` · `/palvelut/peramoottorit` · `/palvelut/moottorikelkat` ·
+`/palvelut/iskunvaimentimet` · `/palvelut/ecu-avainohjelmointi` · `/varaosat` · `/myytavat` ·
+`/yritys` · `/yhteystiedot` (#huoltopyynto) · custom 404. Content data: `src/data/` (company, services
++ FAQ, gallery + stock credit, 34 listings), routes/SEO: `src/routes.ts`, form: `src/forms.ts`.
 
 ## Current phase
 
-Phase 1 – Research
+Phase 13–14 – deployment and handover. The website is complete.
 
 ## Completed
 
-- Project initialised from the starter (test interface in `src/examples` still present – delete it when the real design is in place).
+- Research, strategy, all pages, logo recreation (SVG) and intro, inquiry form (one form, topic shows
+  the right extra field, `?aihe=` / `?tuote=` pre-fill), filterable items-for-sale catalogue, ECM chart
+  from the workshop's own diagnostics photo, lightbox galleries, FAQ, click-to-load Google Map +
+  directions, structured data (LocalBusiness + opening hours, Service, FAQ, breadcrumbs).
+- Session 2 (2026-12-01): committed the work, fixed failing browser tests (radio chips, `<dl>`
+  structure, scroll margin, ScrollTrigger refresh cancelling same-page smooth scroll), visual
+  refinements (service-index alignment, full gallery rows, date stamps trimmed), replaced the stock
+  photo whose licence could not be verified, wrote all docs and site-specific tests.
 
 ## Remaining
 
--
+- Nothing required for the demo. Production items: see "Production readiness" below.
+- Optional: compare the SVG logo once more against the original banner at large size; fresh photos
+  (docs/IMAGE_REPLACEMENT_LIST.md).
 
 ## Design decisions
 
--
+- Service prices only where published (shocks from 50 €/kpl, ECU 80 € + key + postage).
+- BRP presented as "dealer 1987–2022 + parts stock" (the original site is contradictory).
+- Phone required, email optional in the form (a workshop calls back); no response-time promises.
+- No Google reviews section: the profile and reviews were not verified (Master Prompt §6).
+- Stock photo: one illustrative photo only, labelled "Kuvituskuva" with credit.
+
+## Changes to `src/core` (propose to the starter separately – do not edit the starter from here)
+
+1. `src/core/routing/ScrollManager.tsx`: call `refreshScrollTriggers()` only after a page change.
+   `ScrollTrigger.refresh()` restores the scroll position and cancelled the smooth scroll to the top
+   when the logo was clicked on the home page (starter test "the home link on the home page returns
+   to the top").
+2. `playwright.config.ts`: desktop project timeout 90 s. `tests/starter/responsive.spec.ts` visits
+   every route at 5 widths in one test; with 11 routes it takes ~38 s alone. Starter proposal: scale
+   that test's timeout with the route count.
 
 ## Known issues
 
--
+- None open. Photos are from around 2008 and modest in resolution (authentic; kept deliberately).
 
 ## Asset permissions
 
--
+Company logo, photos and product photos: authorised by Master Prompt §8 (docs/ASSET_PROVENANCE.md).
+Stock: `kelkat-inarijarvi` – Manfred Werner, CC BY-SA 3.0 (Wikimedia Commons), credited. The earlier
+"Tony Webster CC BY 2.0" photo was removed (licence unverifiable – the Flickr original is "All rights
+reserved") and is not in the Git history.
 
-## Testing status
+## Testing status (2026-12-01)
 
--
+- `npm run lint`, `npm run typecheck`: clean. `npm test`: 66 unit tests pass.
+- `npm run build` + `npm run check` + `npm run check:secrets`: clean (10 routes + 404, demo noindex).
+- Playwright: starter suite (desktop, mobile, production-preview) + `tests/site/hyttimotors.spec.ts`
+  – all pass (axe WCAG 2.2 AA on every page, no overflow at 360–1440 px, routing, forms, privacy).
+- Manual: screenshots of every page at 1440 px and key pages at 390 px; intro filmstrip checked.
 
 ## Deployment status
 
-Not deployed. Deployment requires the repository variable `DEPLOY_ENABLED=true` and passes `npm run verify:deploy` (docs/DEPLOYMENT.md).
-
+See the "Deployment" section of the latest handover below; updated after each deployment.
 
 ## Next recommended action
 
-Research the company (Master Prompt §2).
+Verify the live demo after each push (`LIVE_URL=https://samijturunen01.github.io npx playwright test
+--project=desktop`). For production: owner confirmations in docs/CONTENT_SOURCES.md, then
+docs/DEPLOYMENT.md "Production transition".
+
+## Production readiness (if the customer buys)
+
+Owner confirmations (docs/CONTENT_SOURCES.md) · domain + DNS by the domain owner · HTTPS · Google Apps
+Script form delivery + reCAPTCHA (`apps-script/`) · privacy notice · analytics with consent
+(docs/CONVERSION_MEASUREMENT.md) · production SEO (mode `production`, sitemap, canonical) · Google
+Business Profile link / reviews · optional fresh photos.

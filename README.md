@@ -1,15 +1,16 @@
 # Hyttimotors
 
 Hades Design **Apollo** website project, initialised from the Hades Design Technical Starter v1.0.1.
-Repository name: `hyttimotors-demo` (create it only when publishing is authorised).
+Redesign concept for Hyttimotors Ky, Joensuu (original site: https://www.hyttimotors.com/).
+Repository: https://github.com/samijturunen01/hyttimotors-demo – live demo:
+https://samijturunen01.github.io/hyttimotors-demo/
 
-## Before building
+## Start here
 
-1. Read `C:\VERKKOSIVUT\Prompt.md`.
-2. Research the company; record verified facts in `docs/CONTENT_SOURCES.md`.
-3. Create the original design and content: build the layout and pages in `src/`, update
-   `src/routes.ts`, `src/app/pages.ts`, `src/forms.ts` and `site.config.ts`, then delete `src/examples`.
-4. Keep `docs/PROJECT_STATUS.md` up to date.
+- `docs/PROJECT_STATUS.md` – current status, decisions and next steps
+- `docs/CONTENT_SOURCES.md`, `docs/ASSET_PROVENANCE.md` – verified facts and asset rights
+- `docs/REDESIGN_IMPROVEMENTS.md` (customer-facing, Finnish), `docs/CONVERSION_STRATEGY.md`,
+  `docs/CONVERSION_MEASUREMENT.md`, `docs/IMAGE_REPLACEMENT_LIST.md`
 
 Technical reference: `docs/TECHNICAL_ARCHITECTURE.md` and `docs/DEPLOYMENT.md`.
 
@@ -26,3 +27,5 @@ Technical reference: `docs/TECHNICAL_ARCHITECTURE.md` and `docs/DEPLOYMENT.md`.
 | `npm run check` / `npm run check:secrets` | Static checks of the build / secret scan |
 | `npm run verify:deploy` | Deployment gate (also run by the deploy workflow) |
 | `npm run validate` | Everything above in order |
+| `npm run images` | Regenerate `public/images` from `source-assets/` (`images.config.mjs`) |
+| `node scripts/brand-assets.mjs` | Regenerate logo SVG, favicon and share image |
