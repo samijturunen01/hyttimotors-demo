@@ -12,7 +12,7 @@ continue from this file alone._
 | Mode | demo (noindex, mock form, "Konseptidemo" in the footer only) |
 | Repository | https://github.com/samijturunen01/hyttimotors-demo |
 | Live demo | https://samijturunen01.github.io/hyttimotors-demo/ |
-| Starter | Hades Design Technical Starter v1.0.1 (`package.json → hadesStarter`), initialised 2026-12-01 |
+| Starter | Hades Design Technical Starter v1.0.1 (`package.json → hadesStarter`), initialised 2026-12-01; 1.1.0 changes backported 2026-12-01 (see below) |
 
 ## Project-specific requirements and user instructions
 
@@ -79,15 +79,25 @@ Phase 13–14 – deployment and handover. The website is complete.
 - No Google reviews section: the profile and reviews were not verified (Master Prompt §6).
 - Stock photo: one illustrative photo only, labelled "Kuvituskuva" with credit.
 
-## Changes to `src/core` (propose to the starter separately – do not edit the starter from here)
+## Starter changes backported (owner request 2026-12-01)
 
-1. `src/core/routing/ScrollManager.tsx`: call `refreshScrollTriggers()` only after a page change.
-   `ScrollTrigger.refresh()` restores the scroll position and cancelled the smooth scroll to the top
-   when the logo was clicked on the home page (starter test "the home link on the home page returns
-   to the top").
-2. `playwright.config.ts`: desktop project timeout 90 s. `tests/starter/responsive.spec.ts` visits
-   every route at 5 widths in one test; with 11 routes it takes ~38 s alone. Starter proposal: scale
-   that test's timeout with the route count.
+Starter 1.1.0 (`C:VERKKOSIVUTStarterCHANGELOG.md`) was released with the fix found here. Backported
+files are identical to the starter's:
+
+1. `src/core/routing/scroll-plan.ts` (+ unit test) and `ScrollManager.tsx`: ScrollTrigger is refreshed
+   only after a page change – `ScrollTrigger.refresh()` cancelled the smooth scroll to the top when
+   the logo was clicked on the home page.
+2. Pointer cursor (Master Prompt §15 "Mandatory Pointer Cursor for Interactive Elements"): the base
+   style in `src/styles/index.css` + `tests/starter/cursor.spec.ts`. Before it, every `<button>`
+   (gallery and product-image zoom, catalogue filters, mobile menu, map, lightbox controls, form
+   submit) and the FAQ / "Sopii malleihin" toggles showed the default arrow; links were fine.
+   `tests/site` also checks the lightbox controls while the viewer is open.
+
+`package.json → hadesStarter` stays 1.0.1 (the version the project was created from).
+
+Still a project-only change (not yet in the starter): `playwright.config.ts` desktop timeout 90 s,
+because `tests/starter/responsive.spec.ts` visits 11 routes × 5 widths in one test (~38 s alone).
+Starter proposal: scale that test's timeout with the route count.
 
 ## Known issues
 
@@ -104,8 +114,8 @@ reserved") and is not in the Git history.
 
 - `npm run lint`, `npm run typecheck`: clean. `npm test`: 66 unit tests pass.
 - `npm run build` + `npm run check` + `npm run check:secrets`: clean (10 routes + 404, demo noindex).
-- Playwright: starter suite (desktop, mobile, production-preview) + `tests/site/hyttimotors.spec.ts`
-  – all pass (axe WCAG 2.2 AA on every page, no overflow at 360–1440 px, routing, forms, privacy).
+- Playwright: starter suite (desktop, mobile, production-preview, incl. the backported
+  `cursor.spec.ts`) + `tests/site/hyttimotors.spec.ts` – all pass (axe WCAG 2.2 AA on every page, no overflow at 360–1440 px, routing, forms, privacy).
 - Manual: screenshots of every page at 1440 px and key pages at 390 px; intro filmstrip checked.
 
 ## Deployment status

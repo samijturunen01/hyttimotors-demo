@@ -66,6 +66,10 @@ test('gallery: a photo opens in the viewer, Escape closes it and focus returns',
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
   await expect(dialog.locator('img')).toBeVisible()
+  // Modal controls (close, previous, next) show the pointer cursor (Master Prompt §15).
+  const controls = dialog.getByRole('button')
+  expect(await controls.count()).toBeGreaterThan(0)
+  for (const cursor of await controls.evaluateAll((els) => els.map((el) => getComputedStyle(el).cursor))) expect(cursor).toBe('pointer')
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
   await expect(trigger).toBeFocused()

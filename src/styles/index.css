@@ -82,6 +82,44 @@
   [tabindex='-1']:focus:not(:focus-visible) {
     outline: none;
   }
+
+  /*
+   * Pointer cursor on every enabled clickable element – Master Prompt §15 "Mandatory Pointer Cursor
+   * for Interactive Elements" (Hermes, Apollo and Zeus). Tailwind's preflight leaves buttons with
+   * the default arrow. `cursor` is inherited, so text, icons and images inside a control get the
+   * pointer too: the whole clickable area. :where() keeps the specificity at zero, so a component
+   * may still choose another cursor (grab, zoom-in …) with a utility class.
+   * Custom controls are <button>, <a href> or carry a widget role – never a bare <div onClick>.
+   * A <label for="…"> that is not wrapped around its checkbox/radio needs `cursor-pointer`.
+   * Keep this list in sync with INTERACTIVE in tests/starter/cursor.spec.ts.
+   */
+  :where(
+      a[href],
+      area[href],
+      button,
+      summary,
+      select,
+      input:is([type='checkbox'], [type='radio'], [type='button'], [type='submit'], [type='reset'], [type='image'], [type='file'], [type='color'], [type='range']),
+      label:has(input:is([type='checkbox'], [type='radio'])),
+      [role='button'],
+      [role='link'],
+      [role='tab'],
+      [role='menuitem'],
+      [role='menuitemcheckbox'],
+      [role='menuitemradio'],
+      [role='option'],
+      [role='switch'],
+      [role='checkbox'],
+      [role='radio'],
+      [role='treeitem']
+    ) {
+    cursor: pointer;
+  }
+
+  /* Disabled controls (and the label of a disabled checkbox/radio) never show the pointer. */
+  :where(:disabled, [aria-disabled='true'], label:has(input:is([type='checkbox'], [type='radio']):disabled)) {
+    cursor: not-allowed;
+  }
 }
 
 @layer components {
