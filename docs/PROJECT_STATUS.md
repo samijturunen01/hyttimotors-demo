@@ -95,9 +95,11 @@ files are identical to the starter's:
 
 `package.json → hadesStarter` stays 1.0.1 (the version the project was created from).
 
-Still a project-only change (not yet in the starter): `playwright.config.ts` desktop timeout 90 s,
-because `tests/starter/responsive.spec.ts` visits 11 routes × 5 widths in one test (~38 s alone).
-Starter proposal: scale that test's timeout with the route count.
+Still a project-only change: `playwright.config.ts` desktop timeout 90 s, because this project's
+`tests/starter/responsive.spec.ts` (starter 1.0.1) visits 10 pages × 5 widths in one test (38–47 s
+locally and live; 9.7 s in GitHub Actions). Starter 1.2.0 (2026-12-01) solves this with one test
+per width and a limit scaled with the page count; it was **not** backported here (owner request
+covered the starter only). Backport steps: starter `CHANGELOG.md` → 1.2.0.
 
 ## Known issues
 
@@ -112,10 +114,13 @@ reserved") and is not in the Git history.
 
 ## Testing status (2026-12-01)
 
-- `npm run lint`, `npm run typecheck`: clean. `npm test`: 66 unit tests pass.
-- `npm run build` + `npm run check` + `npm run check:secrets`: clean (10 routes + 404, demo noindex).
-- Playwright: starter suite (desktop, mobile, production-preview, incl. the backported
-  `cursor.spec.ts`) + `tests/site/hyttimotors.spec.ts` – all pass (axe WCAG 2.2 AA on every page, no overflow at 360–1440 px, routing, forms, privacy).
+- `npm run validate` exit 0: lint and typecheck clean; `npm test` 73 unit tests (13 files, incl. the
+  backported scroll-plan tests).
+- `npm run build` + `npm run check` + `npm run check:secrets`: clean (10 routes + 404, 20 HTML files,
+  demo noindex). `verify:deploy`: OK to publish.
+- Playwright: 121 passed, 1 skipped – starter suite (desktop, mobile, production-preview, incl. the
+  backported `cursor.spec.ts`) + `tests/site/hyttimotors.spec.ts` (axe WCAG 2.2 AA on every page, no
+  overflow at 360–1440 px, routing, forms, privacy, pointer cursor).
 - Manual: screenshots of every page at 1440 px and key pages at 390 px; intro filmstrip checked.
 
 ## Deployment status
@@ -126,6 +131,15 @@ reserved") and is not in the Git history.
 - Live check: home and nested routes 200, unknown URL 404 page, `noindex, nofollow` on pages,
   `LIVE_URL=https://samijturunen01.github.io npx playwright test --project=desktop --project=mobile`
   → 113 passed, 1 skipped.
+- 2026-12-01 (owner authorisation): pushed the starter 1.1.0 backport (`5c97eee` scroll plan,
+  `ce7c378` pointer cursor). CI ✓ and "Deploy to GitHub Pages" ✓ (build + deploy jobs, head
+  `ce7c378`). Live check: the published `index.html` references the same hashed assets as the
+  local build, and `assets/index-OhwFVTzP.js` is byte-identical to it (contains the minified scroll plan,
+  `refreshScrollTriggers: !samePage` in the source – ScrollTrigger refresh only after a page change); the live CSS contains the `:where(…)` pointer /
+  not-allowed rules. `LIVE_URL=https://samijturunen01.github.io npx playwright test
+  --project=desktop --project=mobile` → **117 passed, 1 skipped** (incl. both cursor tests, the
+  lightbox-controls check and "the home link on the home page returns to the top", desktop and
+  mobile).
 - The company's own website, domain and DNS were not touched.
 
 ## Next recommended action
