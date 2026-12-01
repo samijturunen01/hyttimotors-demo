@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+/*
+ * Hades Design starter – TECHNICAL base styles only.
+ * No palette, no fonts, no component styles: every customer gets an original design system.
+ * Define the customer's tokens in @theme (colours, fonts, spacing scale …) and build the design
+ * in the project's own components.
+ */
+@theme {
+  /* Customer design tokens, e.g. --color-brand: …; --font-display: …; */
+}
+
+@layer base {
+  html {
+    /* Anchor targets land below the sticky header (useStickyHeaderOffset keeps it exact).
+       Also give --header-offset a CSS default matching the header design. */
+    scroll-padding-top: var(--header-offset, 0px);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Visible keyboard focus everywhere; restyle per design but never remove. */
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* Programmatic focus targets (route changes, skip link, in-page sections). */
+  #main:focus,
+  [tabindex='-1']:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Skip link (core/a11y): hidden until focused, then on top of everything. */
+.skip-link {
+  position: fixed;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background: Canvas;
+  color: CanvasText;
+  border: 2px solid CanvasText;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* Form honeypot (core/forms): off-screen, never shown. */
+.hp-field {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
