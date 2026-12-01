@@ -3,6 +3,7 @@ import { useLocation, useNavigationType } from 'react-router'
 import { endIntro } from '../intro'
 import { prefersReducedMotion } from '../motion/reduced-motion'
 import { refreshScrollTriggers } from '../motion/registry'
+import { planScroll } from './scroll-plan'
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -26,6 +27,8 @@ export function focusTarget(el: HTMLElement) {
  *    CSS scroll-padding-top (useStickyHeaderOffset)
  *  - browser back/forward (POP) → restores the saved position of that history entry
  *  - first load with a #hash → re-aligns the section after hydration (fonts/header measured)
+ *  - ScrollTrigger positions are refreshed only after a page change, never during a same-page
+ *    smooth scroll (the decision lives in scroll-plan.ts and is unit-tested)
  * Any in-app navigation also ends the homepage intro, so it never replays on internal navigation.
  */
 export function ScrollManager() {
@@ -67,19 +70,17 @@ export function ScrollManager() {
     }
 
     endIntro()
-    const smooth = !prefersReducedMotion()
+    const plan = planScroll({ samePage, pop: navType === 'POP', hasTarget: target !== null, smooth: !prefersReducedMotion() })
 
-    if (navType === 'POP') {
-      window.scrollTo({ top: positions.get(location.key) ?? 0, left: 0, behavior: 'instant' })
-    } else if (target) {
-      target.scrollIntoView({ block: 'start', behavior: samePage && smooth ? 'smooth' : 'instant' })
+    if (plan.scroll === 'restore') {
+      window.scrollTo({ top: positions.get(location.key) ?? 0, left: 0, behavior: plan.behavior })
+    } else if (plan.scroll === 'target' && target) {
+      target.scrollIntoView({ block: 'start', behavior: plan.behavior })
       focusTarget(target)
     } else {
-      window.scrollTo({ top: 0, left: 0, behavior: samePage && smooth ? 'smooth' : 'instant' })
+      window.scrollTo({ top: 0, left: 0, behavior: plan.behavior })
     }
-    // Only a new page changes the layout. ScrollTrigger.refresh() saves and restores the scroll
-    // position, which would cancel a smooth same-page scroll (logo / section link) mid-way.
-    if (!samePage) refreshScrollTriggers()
+    if (plan.refreshScrollTriggers) refreshScrollTriggers()
   }, [location.key])
 
   return null
