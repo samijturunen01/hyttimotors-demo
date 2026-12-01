@@ -52,6 +52,8 @@ export default defineConfig({
     {
       name: 'desktop',
       testIgnore: /production-preview\.spec\.ts/,
+      // responsive.spec.ts visits 11 routes × 5 widths (~38 s alone); leave headroom for 8 workers.
+      timeout: 90_000,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
     },
     {

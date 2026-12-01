@@ -98,20 +98,22 @@ export const site = {
     githubOwner: 'samijturunen01',
     productionUrl: '',
   },
+  // Verified 2026-12-01: PRH open data (business ID, legal name, address), www.hyttimotors.com
+  // (phone, email, opening hours). Sources: docs/CONTENT_SOURCES.md.
   business: {
-    legalName: '',
-    businessId: '',
-    phone: '',
-    email: '',
-    address: { street: '', postalCode: '', city: '', country: 'FI' },
-    areaServed: [],
+    legalName: 'Hyttimotors Ky',
+    businessId: '0910927-2',
+    phone: '050 441 2093',
+    email: 'huolto@hyttimotors.com',
+    address: { street: 'Wahlforssinkatu 1', postalCode: '80100', city: 'Joensuu', country: 'FI' },
+    areaServed: ['Joensuu'],
     sameAs: [],
     schemaType: 'LocalBusiness',
   },
   seo: {
     titleTemplate: '%s | Hyttimotors',
-    ogImage: '',
-    ogImageAlt: '',
+    ogImage: 'images/og-hyttimotors.jpg',
+    ogImageAlt: 'Hyttimotorsin logo ja perämoottori diagnostiikassa korjaamolla',
   },
   forms: {
     recaptchaAction: 'contact',
@@ -122,6 +124,6 @@ export const site = {
     payments: { selected: false, provider: '' },
   },
   performance: {
-    preloadFonts: [],
+    preloadFonts: ['archivo-latin-wdth-normal'],
   },
 } satisfies SiteConfig as SiteConfig

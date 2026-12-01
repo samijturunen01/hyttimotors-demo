@@ -77,7 +77,9 @@ export function ScrollManager() {
     } else {
       window.scrollTo({ top: 0, left: 0, behavior: samePage && smooth ? 'smooth' : 'instant' })
     }
-    refreshScrollTriggers()
+    // Only a new page changes the layout. ScrollTrigger.refresh() saves and restores the scroll
+    // position, which would cancel a smooth same-page scroll (logo / section link) mid-way.
+    if (!samePage) refreshScrollTriggers()
   }, [location.key])
 
   return null

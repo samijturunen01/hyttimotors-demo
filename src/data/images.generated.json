@@ -1,1 +1,455 @@
-{}
+{
+  "hero-mercury-diagnostiikka": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600,
+      2048
+    ],
+    "fallback": 960
+  },
+  "piha-kevathuolto": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "fallback": 800
+  },
+  "honda-bf75d-luovutus": {
+    "width": 1280,
+    "height": 840,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "fallback": 800
+  },
+  "yamaha-f80-diagnostiikka": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "fallback": 800
+  },
+  "ecm-kayttotunnit": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "fallback": 800
+  },
+  "ecm-tiedot": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "fallback": 800
+  },
+  "ecm-monitori": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "fallback": 800
+  },
+  "ecm-vikahistoria": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "fallback": 800
+  },
+  "honda-bf35-jakohihna": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "fallback": 800
+  },
+  "mercury-115-ecm-raportti": {
+    "width": 1200,
+    "height": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "fallback": 800
+  },
+  "yamaha-f40-diagnostiikka": {
+    "width": 1280,
+    "height": 830,
+    "widths": [
+      480,
+      800,
+      1280
+    ],
+    "fallback": 800
+  },
+  "iskunvaimennin-huoltolaite": {
+    "width": 1600,
+    "height": 1180,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "fallback": 800
+  },
+  "rotax-ecu": {
+    "width": 260,
+    "height": 173,
+    "widths": [
+      260
+    ],
+    "fallback": 260
+  },
+  "kelkat-inarijarvi": {
+    "width": 2400,
+    "height": 1216,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2400
+    ],
+    "fallback": 800
+  },
+  "tuote-c126cab6": {
+    "width": 458,
+    "height": 458,
+    "widths": [
+      320,
+      458
+    ],
+    "fallback": 458
+  },
+  "tuote-4d26111a": {
+    "width": 458,
+    "height": 344,
+    "widths": [
+      320,
+      458
+    ],
+    "fallback": 458
+  },
+  "tuote-05c5afff": {
+    "width": 458,
+    "height": 161,
+    "widths": [
+      320,
+      458
+    ],
+    "fallback": 458
+  },
+  "tuote-ca66a30b": {
+    "width": 458,
+    "height": 458,
+    "widths": [
+      320,
+      458
+    ],
+    "fallback": 458
+  },
+  "tuote-c0d7ca29": {
+    "width": 640,
+    "height": 339,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-553edf75": {
+    "width": 458,
+    "height": 458,
+    "widths": [
+      320,
+      458
+    ],
+    "fallback": 458
+  },
+  "tuote-e60125a6": {
+    "width": 458,
+    "height": 344,
+    "widths": [
+      320,
+      458
+    ],
+    "fallback": 458
+  },
+  "tuote-1eae656e": {
+    "width": 458,
+    "height": 344,
+    "widths": [
+      320,
+      458
+    ],
+    "fallback": 458
+  },
+  "tuote-fce8abfc": {
+    "width": 640,
+    "height": 480,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-7e3e726f": {
+    "width": 640,
+    "height": 853,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-08e0f981": {
+    "width": 640,
+    "height": 480,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-339b1b46": {
+    "width": 640,
+    "height": 480,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-75fe0313": {
+    "width": 640,
+    "height": 480,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-872066fe": {
+    "width": 635,
+    "height": 635,
+    "widths": [
+      320,
+      635
+    ],
+    "fallback": 635
+  },
+  "tuote-5222f77d": {
+    "width": 640,
+    "height": 480,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-5c613bf8": {
+    "width": 640,
+    "height": 480,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-d8cec0ea": {
+    "width": 635,
+    "height": 635,
+    "widths": [
+      320,
+      635
+    ],
+    "fallback": 635
+  },
+  "tuote-40f19526": {
+    "width": 321,
+    "height": 157,
+    "widths": [
+      320,
+      321
+    ],
+    "fallback": 321
+  },
+  "tuote-7e93cede": {
+    "width": 550,
+    "height": 412,
+    "widths": [
+      320,
+      550
+    ],
+    "fallback": 550
+  },
+  "tuote-846c6fa7": {
+    "width": 458,
+    "height": 344,
+    "widths": [
+      320,
+      458
+    ],
+    "fallback": 458
+  },
+  "tuote-20bb9f44": {
+    "width": 640,
+    "height": 480,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-4923f387": {
+    "width": 501,
+    "height": 501,
+    "widths": [
+      320,
+      501
+    ],
+    "fallback": 501
+  },
+  "tuote-0c8e3805": {
+    "width": 640,
+    "height": 853,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-4aa04a91": {
+    "width": 640,
+    "height": 854,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-5af0f9cc": {
+    "width": 458,
+    "height": 344,
+    "widths": [
+      320,
+      458
+    ],
+    "fallback": 458
+  },
+  "tuote-8500a284": {
+    "width": 640,
+    "height": 853,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-0567ddf3": {
+    "width": 640,
+    "height": 853,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-48325038": {
+    "width": 640,
+    "height": 853,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-3cc035f4": {
+    "width": 640,
+    "height": 853,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-c358a1d0": {
+    "width": 640,
+    "height": 480,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-77f4b80c": {
+    "width": 640,
+    "height": 426,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  },
+  "tuote-cc89c341": {
+    "width": 500,
+    "height": 375,
+    "widths": [
+      320,
+      500
+    ],
+    "fallback": 500
+  },
+  "tuote-3058fcdd": {
+    "width": 458,
+    "height": 458,
+    "widths": [
+      320,
+      458
+    ],
+    "fallback": 458
+  },
+  "tuote-3c044bfa": {
+    "width": 640,
+    "height": 517,
+    "widths": [
+      320,
+      640
+    ],
+    "fallback": 640
+  }
+}
