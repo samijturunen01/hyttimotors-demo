@@ -110,7 +110,13 @@ reserved") and is not in the Git history.
 
 ## Deployment status
 
-See the "Deployment" section of the latest handover below; updated after each deployment.
+- 2026-12-01: repository `samijturunen01/hyttimotors-demo` created (public), Pages source GitHub
+  Actions, repository variable `DEPLOY_ENABLED=true` (this repository only). First push: CI ✓,
+  "Deploy to GitHub Pages" ✓ (build + verify:deploy + tests + deploy).
+- Live check: home and nested routes 200, unknown URL 404 page, `noindex, nofollow` on pages,
+  `LIVE_URL=https://samijturunen01.github.io npx playwright test --project=desktop --project=mobile`
+  → 113 passed, 1 skipped.
+- The company's own website, domain and DNS were not touched.
 
 ## Next recommended action
 
